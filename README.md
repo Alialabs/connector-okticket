@@ -44,8 +44,8 @@ y su identificador remoto.
 
 | Documento | Para quién | Contenido |
 |---|---|---|
-| **[Manual técnico](okticket_connector/docs/manual-tecnico.md)** · [descargar PDF](https://gitlab.alialabs.com/odoo/connector-okticket/-/raw/18.0-fix-okticket_connector/okticket_connector/docs/manual-tecnico.pdf?inline=false) | Implantadores y administradores | Clonado del repositorio, dependencias, instalación de los módulos, grupos y permisos, configuración de la compañía y del backend, acciones planificadas, hojas de gasto y sincronización de estados, centros de coste, multi-compañía y resolución de problemas. |
-| **[Manual de usuario](okticket_connector/docs/manual-usuario.md)** · [descargar PDF](https://gitlab.alialabs.com/odoo/connector-okticket/-/raw/18.0-fix-okticket_connector/okticket_connector/docs/manual-usuario.pdf?inline=false) | Usuarios finales | Cómo llegan los gastos, dónde consultarlos, qué añade el conector a la ficha del gasto, adjuntos, hojas de gasto, categorías, empleados, cuentas analíticas y centros de coste, y dudas frecuentes. |
+| **[Manual técnico](okticket_connector/docs/manual-tecnico.md)** · [descargar PDF](okticket_connector/docs/manual-tecnico.pdf) | Implantadores y administradores | Clonado del repositorio, dependencias, instalación de los módulos, grupos y permisos, configuración de la compañía y del backend, acciones planificadas, hojas de gasto y sincronización de estados, centros de coste, multi-compañía y resolución de problemas. |
+| **[Manual de usuario](okticket_connector/docs/manual-usuario.md)** · [descargar PDF](okticket_connector/docs/manual-usuario.pdf) | Usuarios finales | Cómo llegan los gastos, dónde consultarlos, qué añade el conector a la ficha del gasto, adjuntos, hojas de gasto, categorías, empleados, cuentas analíticas y centros de coste, y dudas frecuentes. |
 
 Los enlaces del título se leen aquí mismo. El **PDF** es la versión maquetada, pensada para imprimir
 o enviar al cliente. También existe el `.html` de cada manual
