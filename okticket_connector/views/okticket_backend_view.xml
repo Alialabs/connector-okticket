@@ -18,6 +18,13 @@
             <field name="model">okticket.backend</field>
             <field name="arch" type="xml">
                 <form string="Okticket Backend">
+                    <header>
+                        <button name="check_auth"
+                                type="object"
+                                class="oe_highlight"
+                                string="Test Authentication"
+                                groups="okticket_connector.group_okticket_conn_user"/>
+                    </header>
                     <sheet>
                         <label for="name" class="oe_edit_only"/>
                         <h1>
@@ -25,44 +32,39 @@
                         </h1>
                         <group name="okticket" string="Okticket Configuration"
                                groups="okticket_connector.group_okticket_conn_user">
-                            <group colspan="4" col="4">
-                                <field name="location" colspan="4"/>
-                                <field name="key" colspan="2"/>
-                                <button name="check_auth"
-                                        type="object"
-                                        class="oe_highlight"
-                                        string="Test Authentication"
-                                        colspan="2"/>
-
-                                <separator string="OkTicket Test Parameters" colspan="4"/>
-                                <field name="http_client_conn_url" colspan="2"/>
-                                <field name="base_url" colspan="2"/>
-                                <field name="auth_uri" colspan="2"/>
-                                <field name="uri_op_path" colspan="2"/>
-                                <field name="image_base_url" colspan="2"/>
-                                <field name="api_login" colspan="2"/>
-                                <field name="api_password" colspan="2"/>
-                                <field name="grant_type" colspan="2"/>
-                                <field name="oauth_client_id" colspan="2"/>
-                                <field name="oauth_secret" colspan="2"/>
-                                <field name="https" colspan="2"/>
-                                <field name="scope" colspan="2"/>
-                                <separator colspan="4"/>
-
+                            <group>
+                                <field name="location"/>
+                                <field name="http_client_conn_url"/>
+                                <field name="auth_uri"/>
+                                <field name="image_base_url"/>
+                                <field name="api_password" password="True"/>
+                                <field name="oauth_client_id"/>
+                                <field name="https"/>
                                 <field name="version"/>
-                                <field name="default_lang_id"/>
-                                <!--<field name="is_default"/>-->
                                 <field name="company_id"/>
-                                <field name="active"/>
                                 <field name="okticket_company_id"/>
+                            </group>
+                            <group>
+                                <field name="base_url"/>
+                                <field name="uri_op_path"/>
+                                <field name="api_login"/>
+                                <field name="grant_type"/>
+                                <field name="oauth_secret"/>
+                                <field name="scope"/>
+                                <field name="default_lang_id"/>
+                                <field name="active"/>
                             </group>
                         </group>
                         <separator/>
                         <group name="expense_config" string="Expenses import Configuration"
                                groups="okticket_connector.group_okticket_conn_user">
-                            <field name="import_expenses_since"/>
-                            <field name="ignore_import_expenses_since"/>
-                            <field name="import_only_reviewed_expenses"/>
+                            <group name="expense_config_main">
+                                <field name="import_expenses_since"/>
+                                <field name="import_only_reviewed_expenses"/>
+                            </group>
+                            <group>
+                                <field name="ignore_import_expenses_since"/>
+                            </group>
                         </group>
                         <separator/>
                         <notebook name="bindings">

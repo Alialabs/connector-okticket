@@ -15,6 +15,7 @@ EXPENSE_LIST_FIELDS = (
     'comments,custom_fields,report_id,remote_uri,remote_path,local_path,'
     'signed_pdf_url,image_source,source,ticket_num,cost_center_id,department_id,'
     'card_id,payment_method,payment_method_id,tax_model_id,country_code,ocr,'
+    'conciliation_status,'
     'integrity_hash,app_version,created_at,created_by,updated_at,deleted_at'
 )
 

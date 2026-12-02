@@ -11,7 +11,7 @@
   <sub>Módulos <b>17.0.1.0.x</b> · Odoo <b>17.0</b> · Licencia <b>AGPL-3</b> · Rama <code>17.0</code></sub>
 </p>
 
-> 📄 **Versión maquetada:** [descargar PDF](https://gitlab.alialabs.com/odoo/connector-okticket/-/raw/17.0-fix-okticket_connector-review/okticket_connector/docs/manual-tecnico.pdf?inline=false)
+> 📄 **Versión maquetada:** [descargar PDF](manual-tecnico.pdf)
 > · ¿Buscas el uso diario? [Manual de usuario](manual-usuario.md)
 
 ---
@@ -182,6 +182,7 @@ Cada compañía de Odoo que vaya a sincronizar necesita su identificador de OkTi
 | **Compañía** | Identificador numérico que facilita OkTicket. **Sin él la importación descarta todos los gastos**, porque no puede resolver a qué compañía pertenecen. |
 | **Importar gastos de tarjeta pendientes** (*Import Pending Card Expenses*) | Desactivado por defecto. Activado, la importación trae también los movimientos de la tarjeta OkTicket que aún no tienen ticket (estado 4 de OkTicket). Ver [Gastos de tarjeta pendientes de ticket](#gastos-de-tarjeta-pendientes-de-ticket). |
 | **Producto por defecto para gastos pendientes** (*Default Product for Pending Expenses*) | Categoría de gasto que reciben esos movimientos mientras no tienen ticket. Obligatorio con la opción anterior activa; sin él se omiten igual que con la opción desactivada. |
+| **Mostrar conciliación OkTicket** (*Show OkTicket Reconciliation*) | Desactivado por defecto. Activado, los gastos muestran el estado de conciliación que informa OkTicket. Ver [Conciliación OkTicket](#conciliación-okticket). |
 | **Autocrear centro de coste del proyecto** | Si está activo, al crear un proyecto en Odoo se publica automáticamente su cuenta analítica como centro de coste en OkTicket. |
 | **Centros de coste globales** (*Global Cost Centers*) | Activado por defecto. Los centros de coste que se crean desde Odoo son **globales** en OkTicket: cualquier usuario de la compañía puede imputarles gastos. Desactivado, se crean como **no globales** y hay que asignarlos a los usuarios en OkTicket antes de poder usarlos. Solo afecta a los que se creen a partir de ese momento. |
 | **Método de agrupación de hojas de gastos** | Cómo se reúnen los gastos importados en hojas: por **cuenta analítica**, **estándar**, **hoja individual** o **sin agrupar**. |
@@ -215,6 +216,30 @@ Riesgos que asume la compañía al activarlo:
 
 > Actívalo con **Importar gastos desde fecha** informado en el backend y sin marcar **Ignorar «Importar gastos desde fecha»**.
 > De lo contrario se traen de golpe todos los movimientos pendientes acumulados en OkTicket.
+
+### Conciliación OkTicket
+
+Si la compañía tiene activado en OkTicket el **módulo de conciliación**, OkTicket informa en
+cada gasto de si lo ha casado con un movimiento de la tarjeta o del banco. El conector guarda ese
+estado en el campo **Conciliación OkTicket** del gasto, que es de solo lectura:
+
+| Valor en OkTicket | En Odoo |
+|---|---|
+| 0 | Pendiente |
+| 1 | Conciliado |
+| 2 | Descuadrado |
+| 3 | No conciliable |
+| 4 | Conciliado con tarjeta OkTicket |
+| 5 | Conciliado externamente |
+
+- El estado se guarda en cada importación, esté o no activada la opción. Activarla más tarde muestra también el de los gastos ya importados.
+- Con **Mostrar conciliación OkTicket** desactivado el campo no aparece en ningún sitio: ni en la ficha del gasto, ni en la lista de gastos y en las líneas de la hoja de gasto, ni en el selector de columnas.
+- Activado, aparece en la ficha del gasto, con el resto de datos de OkTicket, y como columna opcional de la lista de gastos y en las líneas de la hoja de gasto. La columna está **oculta por defecto**: cada usuario la añade desde el selector de columnas.
+- Los gastos que OkTicket no asocia a ningún movimiento no traen estado y el campo queda vacío. Una compañía sin el módulo de conciliación se importa igual que siempre, con el campo vacío.
+- Un valor nuevo que el conector no conozca se ignora con un aviso en el log del servidor; el gasto se importa igual.
+
+> El conector solo importa los gastos que OkTicket no tiene como contabilizados. Una vez contabilizado,
+> el estado de conciliación ya no se actualiza en Odoo: refleja la conciliación hasta ese momento.
 
 ---
 
