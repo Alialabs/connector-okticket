@@ -979,7 +979,7 @@ msgstr "Bindings de gastos"
 #: model_terms:ir.ui.view,arch_db:okticket_connector.okticket_hr_expense_view
 #, fuzzy
 msgid "Okticket Response"
-msgstr "Servidor Okticket"
+msgstr "Respuesta de OkTicket"
 
 #. module: okticket_connector
 #: model:ir.model.fields,field_description:okticket_connector.field_res_users__okticket_backend_ids
@@ -1057,6 +1057,7 @@ msgid "Paypal"
 msgstr ""
 
 #. module: okticket_connector
+#: model:ir.model.fields.selection,name:okticket_connector.selection__hr_expense__okticket_conciliation_status__0
 #: model:ir.model.fields.selection,name:okticket_connector.selection__hr_expense__okticket_status__pending
 msgid "Pending"
 msgstr "Pendiente"
@@ -1484,16 +1485,6 @@ msgstr "⇒ Ver Bindings de gastos"
 #~ msgstr "Gasto de Okticket"
 
 #. module: okticket_connector
-#: model_terms:ir.ui.view,arch_db:okticket_connector.okticket_hr_expense_view
-msgid "Captured data"
-msgstr "Datos capturados"
-
-#. module: okticket_connector
-#: model_terms:ir.ui.view,arch_db:okticket_connector.okticket_hr_expense_view
-msgid "Raw response"
-msgstr "Respuesta JSON"
-
-#. module: okticket_connector
 #. odoo-python
 #: code:addons/okticket_connector/models/okticket_hr_expense_importer.py:0
 msgid "Ticket image imported from OkTicket"
@@ -1574,3 +1565,61 @@ msgstr "Conexión"
 #: model_terms:ir.ui.view,arch_db:okticket_connector.okticket_view_company_form
 msgid "Pending Card Expenses"
 msgstr "Gastos de tarjeta pendientes"
+
+#. module: okticket_connector
+#: model:ir.model.fields,field_description:okticket_connector.field_hr_expense__okticket_conciliation_status
+#: model:ir.model.fields,field_description:okticket_connector.field_okticket_hr_expense__okticket_conciliation_status
+#: model_terms:ir.ui.view,arch_db:okticket_connector.okticket_view_company_form
+msgid "OkTicket Reconciliation"
+msgstr "Conciliación OkTicket"
+
+#. module: okticket_connector
+#: model:ir.model.fields,field_description:okticket_connector.field_res_company__okticket_show_conciliation
+msgid "Show OkTicket Reconciliation"
+msgstr "Mostrar conciliación OkTicket"
+
+#. module: okticket_connector
+#: model:ir.model.fields,help:okticket_connector.field_res_company__okticket_show_conciliation
+msgid ""
+"Show on expenses the reconciliation status that OkTicket reports. Only "
+"useful when OkTicket's reconciliation module is enabled for the company. "
+"The status is recorded either way, so turning this on also shows it on the "
+"expenses already imported."
+msgstr ""
+"Muestra en los gastos el estado de conciliación que informa OkTicket. Solo "
+"tiene sentido si OkTicket tiene activado el módulo de conciliación para la "
+"compañía. El estado se guarda igualmente, así que al activarlo también se "
+"ve en los gastos ya importados."
+
+#. module: okticket_connector
+#: model:ir.model.fields,help:okticket_connector.field_hr_expense__okticket_conciliation_status
+#: model:ir.model.fields,help:okticket_connector.field_okticket_hr_expense__okticket_conciliation_status
+msgid ""
+"Reconciliation status reported by OkTicket for this expense. Empty when "
+"OkTicket does not report one."
+msgstr "Estado de conciliación que informa OkTicket para este gasto. Vacío cuando OkTicket no informa ninguno."
+
+#. module: okticket_connector
+#: model:ir.model.fields.selection,name:okticket_connector.selection__hr_expense__okticket_conciliation_status__1
+msgid "Reconciled"
+msgstr "Conciliado"
+
+#. module: okticket_connector
+#: model:ir.model.fields.selection,name:okticket_connector.selection__hr_expense__okticket_conciliation_status__2
+msgid "Mismatched"
+msgstr "Descuadrado"
+
+#. module: okticket_connector
+#: model:ir.model.fields.selection,name:okticket_connector.selection__hr_expense__okticket_conciliation_status__3
+msgid "Not reconcilable"
+msgstr "No conciliable"
+
+#. module: okticket_connector
+#: model:ir.model.fields.selection,name:okticket_connector.selection__hr_expense__okticket_conciliation_status__4
+msgid "Reconciled by OkTicket card"
+msgstr "Conciliado con tarjeta OkTicket"
+
+#. module: okticket_connector
+#: model:ir.model.fields.selection,name:okticket_connector.selection__hr_expense__okticket_conciliation_status__5
+msgid "Reconciled externally"
+msgstr "Conciliado externamente"

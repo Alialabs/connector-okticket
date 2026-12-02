@@ -181,19 +181,21 @@ la compañía.</p>
 
 <p>La columna <b>Descripción</b> muestra la referencia del ticket en OkTicket, lo que facilita
 localizar un gasto concreto si te lo reclaman por su número.</p>
+<p>Si tu empresa usa la conciliación de OkTicket, puedes añadir la columna <b>Conciliación OkTicket</b>
+desde el selector de columnas opcionales, a la derecha de la cabecera de la lista.</p>
 
 <h2 id="ficha">4. La ficha de un gasto</h2>
 
 <p>Al abrir un gasto verás los campos habituales de Odoo —categoría, importe, empleado, quién lo
-paga— y, además, una pestaña <b>Servidor Okticket</b> que añade el conector.</p>
+paga— y, además, una pestaña <b>OkTicket</b> que añade el conector.</p>
 
 <p>El gasto <b>no lleva IVA</b>, y es lo correcto: la ley solo deja deducir el IVA con una factura. Entra
 por su importe total; si el justificante es una factura, hay que registrarla como factura de
 proveedor.</p>
 
 <figure>
-  <img src="img/u02-gasto-ficha.png" alt="Ficha de un gasto con la pestaña Servidor Okticket"/>
-  <figcaption>La pestaña <i>Servidor Okticket</i> reúne todo lo que llega desde la aplicación.</figcaption>
+  <img src="img/u02-gasto-ficha.png" alt="Ficha de un gasto con la pestaña OkTicket"/>
+  <figcaption>La pestaña <i>OkTicket</i> reúne todo lo que llega desde la aplicación.</figcaption>
 </figure>
 
 <table>
@@ -205,6 +207,7 @@ proveedor.</p>
     <tr><td><b>Modo de pago</b></td><td>Cómo se pagó según la app: tarjeta, efectivo, etc.</td></tr>
     <tr><td><b>NIF</b> y <b>Nombre del contacto</b></td><td>Datos del establecimiento leídos del recibo, cuando la app ha podido extraerlos.</td></tr>
     <tr><td><b>Hoja de Gastos</b></td><td>Texto descriptivo del informe al que pertenece el gasto en OkTicket. Es solo información.</td></tr>
+    <tr><td><b>Conciliación OkTicket</b></td><td>Solo aparece si tu empresa usa la conciliación de OkTicket. Indica si OkTicket ha casado el gasto con un movimiento de la tarjeta o del banco: <i>Pendiente</i>, <i>Conciliado</i>, <i>Descuadrado</i>, <i>No conciliable</i>, <i>Conciliado con tarjeta OkTicket</i> o <i>Conciliado externamente</i>. Vacío si OkTicket no informa ninguno.</td></tr>
   </tbody>
 </table>
 
@@ -365,6 +368,10 @@ circuito normal de gastos de Odoo.</p>
     <tr>
       <td>En mis gastos aparece un pago con tarjeta sin ticket, con una categoría genérica.</td>
       <td>Tu empresa ha activado la importación de movimientos de la tarjeta OkTicket pendientes de ticket. Sube el ticket en la app: en la siguiente sincronización el mismo gasto se actualiza con su categoría y su imagen, siempre que no se haya enviado ni aprobado ya.</td>
+    </tr>
+    <tr>
+      <td>No veo la conciliación de OkTicket en mis gastos.</td>
+      <td>Solo se muestra si tu empresa la ha activado. En la lista de gastos hay que añadir la columna <b>Conciliación OkTicket</b> desde el selector de columnas. Si el campo está vacío, OkTicket no ha informado estado para ese gasto. Una vez contabilizado en OkTicket, el gasto deja de actualizarse y su conciliación ya no cambia en Odoo.</td>
     </tr>
     <tr>
       <td>He borrado un gasto en OkTicket y sigue en Odoo.</td>
