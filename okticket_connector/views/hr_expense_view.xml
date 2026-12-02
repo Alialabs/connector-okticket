@@ -12,6 +12,18 @@
             <field name="arch" type="xml">
                 <xpath expr="//field[@name='tax_ids']" position="after">
                     <field name="is_invoice" optional="hide"/>
+                    <field name="okticket_conciliation_status" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_expense_sheet_view_form_okticket_conciliation" model="ir.ui.view">
+            <field name="name">okticket.hr.expense.sheet.form.conciliation</field>
+            <field name="model">hr.expense.sheet</field>
+            <field name="inherit_id" ref="hr_expense.view_hr_expense_sheet_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='expense_line_ids']/tree/field[@name='total_amount']" position="before">
+                    <field name="okticket_conciliation_status" optional="hide"/>
                 </xpath>
             </field>
         </record>
@@ -38,6 +50,7 @@
                     <field name="okticket_deleted" invisible="1"/>
                     <field name="okticket_expense_id"/>
                     <field name="okticket_status" widget="statusbar"/>
+                    <field name="okticket_conciliation_status"/>
                     <field name="payment_method" widget="selection"/>
                     <field name="okticket_vat"/>
                     <field name="okticket_partner_name"/>

@@ -24,6 +24,10 @@
                                    attrs="{'invisible': [('okticket_import_pending_expenses', '=', False)],
                                            'required': [('okticket_import_pending_expenses', '=', True)]}"/>
                         </group>
+                        <separator string="OkTicket Reconciliation"/>
+                        <group name="okticket_conf_conciliation">
+                            <field name="okticket_show_conciliation"/>
+                        </group>
                     </page>
                 </notebook>
             </field>

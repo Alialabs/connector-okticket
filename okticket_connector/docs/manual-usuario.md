@@ -11,7 +11,7 @@
   <sub>Para usuarios de Odoo <b>16.0</b> · No requiere conocimientos técnicos</sub>
 </p>
 
-> 📄 **Versión maquetada:** [descargar PDF](https://gitlab.alialabs.com/odoo/connector-okticket/-/raw/16.0-fix-okticket_connector/okticket_connector/docs/manual-usuario.pdf?inline=false)
+> 📄 **Versión maquetada:** [descargar PDF](manual-usuario.pdf)
 > · ¿Necesitas instalarlo o configurarlo? [Manual técnico](manual-tecnico.md)
 
 ---
@@ -80,6 +80,9 @@ quien tenga permisos de responsable o de contabilidad puede ver los de toda la c
 La columna **Descripción** muestra la referencia del ticket en OkTicket, lo que facilita localizar
 un gasto concreto si te lo reclaman por su número.
 
+Si tu empresa usa la conciliación de OkTicket, puedes añadir la columna **Conciliación OkTicket**
+desde el selector de columnas opcionales, a la derecha de la cabecera de la lista.
+
 ---
 
 ## 4. La ficha de un gasto
@@ -99,6 +102,7 @@ completa de la API para ese gasto.
 | **Modo de pago** | Cómo se pagó según la app: tarjeta, efectivo, etc. |
 | **NIF** y **Nombre del contacto** | Datos del establecimiento leídos del recibo, cuando la app ha podido extraerlos. |
 | **Hoja de Gastos** | Informe al que pertenece el gasto en OkTicket, que el conector usa para agruparlo en su hoja de gasto de Odoo. |
+| **Conciliación OkTicket** | Solo aparece si tu empresa usa la conciliación de OkTicket. Indica si OkTicket ha casado el gasto con un movimiento de la tarjeta o del banco: *Pendiente*, *Conciliado*, *Descuadrado*, *No conciliable*, *Conciliado con tarjeta OkTicket* o *Conciliado externamente*. Vacío si OkTicket no informa ninguno. |
 
 ---
 
@@ -272,6 +276,7 @@ cualquier otra hoja de gasto de Odoo.
 | Un gasto aparece con la categoría equivocada. | Se hereda de la categoría elegida en la app. Puedes cambiarla en Odoo; el cambio no se propaga a OkTicket. |
 | Me ha aparecido una hoja de gasto repetida con el mismo nombre. | Ocurre cuando llega un gasto nuevo para un grupo cuya hoja ya estaba enviada o aprobada: se crea una hoja nueva en borrador para no tocar la anterior. |
 | En mis gastos aparece un pago con tarjeta sin ticket, con una categoría genérica. | Tu empresa ha activado la importación de movimientos de la tarjeta OkTicket pendientes de ticket. Sube el ticket en la app: en la siguiente sincronización el mismo gasto se actualiza con su categoría y su imagen, siempre que no se haya enviado ni aprobado ya. |
+| No veo la conciliación de OkTicket en mis gastos. | Solo se muestra si tu empresa la ha activado. En la lista de gastos hay que añadir la columna **Conciliación OkTicket** desde el selector de columnas. Si el campo está vacío, OkTicket no ha informado estado para ese gasto. Una vez contabilizado en OkTicket, el gasto deja de actualizarse y su conciliación ya no cambia en Odoo. |
 | He borrado un gasto en OkTicket y sigue en Odoo. | El borrado no se propaga. Elimina también el gasto en Odoo si aún está en borrador. |
 | El gasto no lleva IVA. | Es lo correcto: un gasto importado de OkTicket nunca lleva IVA, porque solo se puede deducir con una factura. Si el justificante es una factura, hay que registrarla como factura de proveedor. |
 | No veo el menú de OkTicket en Odoo. | Ese menú es para administradores. Como usuario no lo necesitas: tus gastos están en la aplicación *Gastos*. |
