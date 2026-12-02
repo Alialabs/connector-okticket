@@ -328,6 +328,10 @@ cachea la definición de las vistas.</p>
 <td>Categoría de gasto que reciben esos movimientos mientras no tienen ticket. Obligatorio con la opción anterior activa; sin él se omiten igual que con la opción desactivada.</td>
 </tr>
 <tr>
+<td><strong>Mostrar conciliación OkTicket</strong> (<em>Show OkTicket Reconciliation</em>)</td>
+<td>Desactivado por defecto. Activado, los gastos muestran el estado de conciliación que informa OkTicket. Ver <a href="#conciliacion-okticket">Conciliación OkTicket</a>.</td>
+</tr>
+<tr>
 <td><strong>Autocrear centro de coste del proyecto</strong></td>
 <td>Si está activo, al crear un proyecto en Odoo se publica automáticamente su cuenta analítica como centro de coste en OkTicket.</td>
 </tr>
@@ -372,6 +376,55 @@ pueden cambiar de importe o anularse después.</li>
 <blockquote>
 <p>Actívalo con <strong>Importar gastos desde fecha</strong> informado en el backend y sin marcar <strong>Ignorar «Importar gastos desde fecha»</strong>.
 De lo contrario se traen de golpe todos los movimientos pendientes acumulados en OkTicket.</p>
+</blockquote>
+<h3 id="conciliacion-okticket">Conciliación OkTicket</h3>
+<p>Si la compañía tiene activado en OkTicket el <strong>módulo de conciliación</strong>, OkTicket informa en
+cada gasto de si lo ha casado con un movimiento de la tarjeta o del banco. El conector guarda ese
+estado en el campo <strong>Conciliación OkTicket</strong> del gasto, que es de solo lectura:</p>
+<table>
+<thead>
+<tr>
+<th>Valor en OkTicket</th>
+<th>En Odoo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Pendiente</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Conciliado</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Descuadrado</td>
+</tr>
+<tr>
+<td>3</td>
+<td>No conciliable</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Conciliado con tarjeta OkTicket</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Conciliado externamente</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>El estado se guarda en cada importación, esté o no activada la opción. Activarla más tarde muestra también el de los gastos ya importados.</li>
+<li>Con <strong>Mostrar conciliación OkTicket</strong> desactivado el campo no aparece en ningún sitio: ni en la ficha del gasto, ni en la lista de gastos y en las líneas de la hoja de gasto, ni en el selector de columnas.</li>
+<li>Activado, aparece en la ficha del gasto, con el resto de datos de OkTicket, y como columna opcional de la lista de gastos y en las líneas de la hoja de gasto. La columna está <strong>oculta por defecto</strong>: cada usuario la añade desde el selector de columnas.</li>
+<li>Los gastos que OkTicket no asocia a ningún movimiento no traen estado y el campo queda vacío. Una compañía sin el módulo de conciliación se importa igual que siempre, con el campo vacío.</li>
+<li>Un valor nuevo que el conector no conozca se ignora con un aviso en el log del servidor; el gasto se importa igual.</li>
+</ul>
+<blockquote>
+<p>El conector solo importa los gastos que OkTicket no tiene como contabilizados. Una vez contabilizado,
+el estado de conciliación ya no se actualiza en Odoo: refleja la conciliación hasta ese momento.</p>
 </blockquote>
 
 <h2>8. Configuración del backend</h2>
