@@ -187,6 +187,22 @@ class HrExpenseBatchImporter(Component):
         return {'okticket_status': 'confirmed' if record['status_id'] == 1 else 'pending'}
 
     @mapping
+    def okticket_conciliation_status(self, record):
+        # OkTicket leaves the key out when the expense has nothing to reconcile
+        # (no card movement). Nothing is written then, so a value received
+        # earlier is not wiped by a payload that simply omits it.
+        value = record.get('conciliation_status')
+        if value is None:
+            return
+        value = str(value)
+        if value not in dict(hr_expense._conciliation_status_selection):
+            # A status OkTicket adds later must not make the expense fail.
+            _logger.warning('Unknown OkTicket conciliation_status %s on expense %s',
+                            value, record.get('_id'))
+            return
+        return {'okticket_conciliation_status': value}
+
+    @mapping
     def okticket_vat(self, record):
         if 'cif' in record:
             return {'okticket_vat': record['cif']}

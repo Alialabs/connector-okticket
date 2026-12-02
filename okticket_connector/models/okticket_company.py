@@ -22,3 +22,11 @@ class ResCompany(models.Model):
         domain=[('can_be_expensed', '=', True)],
         help='Expense category given to the card movements imported with no '
              'receipt. Without it they are skipped, as if the option were off.')
+    okticket_show_conciliation = fields.Boolean(
+        'Show OkTicket Reconciliation',
+        default=False,
+        help="Show on expenses the reconciliation status that OkTicket reports. Only "
+        "useful when OkTicket's reconciliation module is enabled for the company. "
+        "The status is recorded either way, so turning this on also shows it on "
+        "the expenses already imported.",
+    )
