@@ -46,17 +46,27 @@ class OkticketBackend(models.Model):
     okticket_company_id = fields.Integer(string='Okticket Company Id', related='company_id.okticket_company_id')
     active = fields.Boolean('Active', default=True)
     import_expenses_since = fields.Datetime('Import Expenses since')
-    http_client_conn_url = fields.Char(string='HTTP connection url', size=64, required=True, groups='connector.group_connector_manager')
-    base_url = fields.Char(string='Base url', size=64, required=True, groups='connector.group_connector_manager')
-    image_base_url = fields.Char(string='Image Base url', size=64, required=True, groups='connector.group_connector_manager')
-    auth_uri = fields.Char(string='Oauth path', size=64, required=True, groups='connector.group_connector_manager')
-    uri_op_path = fields.Char(string='Operations path', size=64, required=True, groups='connector.group_connector_manager')
+    http_client_conn_url = fields.Char(string='HTTP connection url', size=64, required=True,
+                                       default='api.okticket.es',
+                                       groups='connector.group_connector_manager')
+    base_url = fields.Char(string='Base url', size=64, required=True,
+                           default='https://api.okticket.es/v2/public',
+                           groups='connector.group_connector_manager')
+    image_base_url = fields.Char(string='Image Base url', size=64, required=True,
+                                 default='https://api.okticket.es/v2/public',
+                                 groups='connector.group_connector_manager')
+    auth_uri = fields.Char(string='Oauth path', size=64, required=True, default='/oauth/token',
+                           groups='connector.group_connector_manager')
+    uri_op_path = fields.Char(string='Operations path', size=64, required=True, default='/api',
+                              groups='connector.group_connector_manager')
     api_login = fields.Char(string='User', size=64, required=True, groups='connector.group_connector_manager')
     api_password = fields.Char(string='Pass', size=64, required=True, groups='connector.group_connector_manager')
-    grant_type = fields.Char(string='Grant type', size=64, required=True, groups='connector.group_connector_manager')
+    grant_type = fields.Char(string='Grant type', size=64, required=True, default='password',
+                             groups='connector.group_connector_manager')
     oauth_client_id = fields.Char(string='Oauth client id', size=64, required=True, groups='connector.group_connector_manager')
     oauth_secret = fields.Char(string='Oauth secret', size=64, required=True, groups='connector.group_connector_manager')
-    scope = fields.Char(string='Scope', size=64, required=True, groups='connector.group_connector_manager')
+    scope = fields.Char(string='Scope', size=64, required=True, default='*',
+                        groups='connector.group_connector_manager')
     log_event_ids = fields.One2many('log.event', 'backend_id', string='Log Events', help='Log events related with this backend')
     https = fields.Boolean(string='HTTPS protocol', default=True)
 
@@ -102,7 +112,16 @@ class OkticketBackend(models.Model):
             import traceback
             traceback.print_exc()
             raise (e or UserError(_('Could not connect to Okticket')))
-        raise UserError(_('Connection test succeeded\nEverything seems properly set up'))
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': _('Connection test succeeded'),
+                'message': _('Everything seems properly set up'),
+                'type': 'success',
+                'sticky': False,
+            },
+        }
 
     @api.model
     def okticket_work_lang(self):

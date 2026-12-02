@@ -24,6 +24,10 @@
                                    invisible="not okticket_import_pending_expenses"
                                    required="okticket_import_pending_expenses"/>
                         </group>
+                        <separator string="OkTicket Reconciliation"/>
+                        <group name="okticket_conf_conciliation">
+                            <field name="okticket_show_conciliation"/>
+                        </group>
                     </page>
                 </notebook>
             </field>
