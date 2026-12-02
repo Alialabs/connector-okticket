@@ -129,9 +129,22 @@ class TestAeatTaxDefaultsApply(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.company
+        # Odoo 18 requires a country and a tax group on every tax. Both come
+        # from the chart, so a database with none loaded has neither: the
+        # country is taken from the company's fiscal country, and the group is
+        # only picked among the groups that already exist.
+        if not cls.company.account_fiscal_country_id:
+            cls.company.account_fiscal_country_id = cls.env.ref('base.es')
+        tax_group = cls.env['account.tax.group']
+        if not tax_group.search(tax_group._check_company_domain(cls.company), limit=1):
+            tax_group.create({'name': 'OKT TEST', 'company_id': cls.company.id})
         cls.tax_10_s = cls._build_tax('OKT TEST 10% S', 10.0, 'service', 'p_iva10_sc')
         cls.tax_21_g = cls._build_tax('OKT TEST 21% G', 21.0, 'consu', 'p_iva21_bc')
         cls.tax_10_g = cls._build_tax('OKT TEST 10% G', 10.0, 'consu', 'p_iva10_bc')
+        # The rest of the base taxes, so the service fallback finds the 0% and
+        # 4% ones it proposes, as it would on a real Spanish chart.
+        for (rate, scope), suffix in BASE_TAX_BY_RATE_SCOPE.items():
+            cls._build_tax('OKT TEST %s%% %s' % (rate, scope), rate, scope, suffix)
         cls.other_tax = cls.env['account.tax'].create({
             'name': 'OKT TEST something else 10%',
             'amount': 10.0,
